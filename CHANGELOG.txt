@@ -3,6 +3,12 @@ Description: Defines reusable contracts for OrmLite that requires entities and m
 
 This documents the changes between versions:
 
+5.14.0 (December 13, 2026)
+    Add new JOIN methods and `EXISTS`/`NOT EXISTS` conditions.
+
+5.13.1 (November 16, 2026)
+    Change the type of row order arguments.
+
 5.13.0 (November 16, 2026)
     Change the type of row order arguments.
 

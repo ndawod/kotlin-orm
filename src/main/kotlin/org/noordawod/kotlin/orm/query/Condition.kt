@@ -304,4 +304,26 @@ sealed class Condition private constructor(
 
     override fun stringify(): String = "$field >= $value"
   }
+
+  /**
+   * A condition where a subquery is tested for returning any rows.
+   *
+   * @param subquery the subquery to run
+   */
+  class Exists(val subquery: String) : Condition() {
+    override val isValid: Boolean = subquery.isNotBlank()
+
+    override fun stringify(): String = "EXISTS ($subquery)"
+  }
+
+  /**
+   * A condition where a subquery is tested for returning no rows.
+   *
+   * @param subquery the subquery to run
+   */
+  class NotExists(val subquery: String) : Condition() {
+    override val isValid: Boolean = subquery.isNotBlank()
+
+    override fun stringify(): String = "NOT EXISTS ($subquery)"
+  }
 }

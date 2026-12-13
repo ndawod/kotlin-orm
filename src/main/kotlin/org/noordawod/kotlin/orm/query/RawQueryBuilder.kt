@@ -257,6 +257,112 @@ class RawQueryBuilder(
   }
 
   /**
+   * Adds an INNER JOIN to this query between two tables.
+   *
+   * @param table the first table
+   * @param on the other table to join
+   */
+  fun innerJoin(
+    table: JoinSpecification,
+    on: JoinSpecification,
+  ): RawQueryBuilder = innerJoin(table to on)
+
+  /**
+   * Adds an INNER JOIN to this query between a few tables.
+   *
+   * @param table the first table
+   * @param on the other tables to join
+   * @param op the logical operation between all other tables, defaults to [AND][LogicalOp.AND]
+   */
+  fun innerJoin(
+    table: JoinSpecification,
+    on: Iterable<JoinPair>,
+    op: LogicalOp = LogicalOp.AND,
+  ): RawQueryBuilder {
+    joinInternal(
+      type = "INNER ",
+      on = table to on,
+      op = op,
+    )
+
+    return this
+  }
+
+  /**
+   * Adds an INNER JOIN to this query between two tables.
+   *
+   * @param on tables to join
+   */
+  fun innerJoin(on: JoinPair): RawQueryBuilder = innerJoin(listOf(on))
+
+  /**
+   * Adds an INNER JOIN to this query between multiple tables.
+   *
+   * @param on collection of join details
+   */
+  fun innerJoin(on: Collection<JoinPair>): RawQueryBuilder {
+    joinInternal(
+      type = "INNER ",
+      on = on,
+    )
+
+    return this
+  }
+
+  /**
+   * Adds a RIGHT JOIN to this query between two tables.
+   *
+   * @param table the first table
+   * @param on the other table to join
+   */
+  fun rightJoin(
+    table: JoinSpecification,
+    on: JoinSpecification,
+  ): RawQueryBuilder = rightJoin(table to on)
+
+  /**
+   * Adds a RIGHT JOIN to this query between a few tables.
+   *
+   * @param table the first table
+   * @param on the other tables to join
+   * @param op the logical operation between all other tables, defaults to [AND][LogicalOp.AND]
+   */
+  fun rightJoin(
+    table: JoinSpecification,
+    on: Iterable<JoinPair>,
+    op: LogicalOp = LogicalOp.AND,
+  ): RawQueryBuilder {
+    joinInternal(
+      type = "RIGHT ",
+      on = table to on,
+      op = op,
+    )
+
+    return this
+  }
+
+  /**
+   * Adds a RIGHT JOIN to this query between two tables.
+   *
+   * @param on tables to join
+   */
+  fun rightJoin(on: JoinPair): RawQueryBuilder = rightJoin(listOf(on))
+
+  /**
+   * Adds a RIGHT JOIN to this query between multiple tables.
+   *
+   * @param on collection of join details
+   */
+  fun rightJoin(on: Collection<JoinPair>): RawQueryBuilder {
+    joinInternal(
+      type = "RIGHT ",
+      on = on,
+    )
+
+    return this
+  }
+
+  /**
    * Adds a new condition to the WHERE part.
    *
    * @param condition condition to add
@@ -445,7 +551,7 @@ class RawQueryBuilder(
   }
 
   private fun joinInternal(
-    @Suppress("SameParameterValue") type: String,
+    type: String,
     on: Collection<JoinPair>,
   ) {
     on.forEach { join ->
@@ -454,7 +560,7 @@ class RawQueryBuilder(
   }
 
   private fun joinInternal(
-    @Suppress("SameParameterValue") type: String,
+    type: String,
     on: JoinPairs,
     op: LogicalOp,
   ) {
